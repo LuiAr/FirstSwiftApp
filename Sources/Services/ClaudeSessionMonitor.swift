@@ -1,15 +1,17 @@
 import Foundation
 import WebKit
+import Observation
 
 /// Monitors Claude.ai session usage by maintaining a hidden WKWebView,
 /// injecting JavaScript to read the session-limit progress indicator from the DOM.
+@Observable
 @MainActor
-final class ClaudeSessionMonitor: NSObject, ObservableObject {
+final class ClaudeSessionMonitor: NSObject {
 
     // MARK: - Public state
 
     /// Whether the user is currently logged in to Claude.ai in the embedded view.
-    @Published var isLoggedIn: Bool = false
+    var isLoggedIn: Bool = false
 
     // MARK: - Internal WebView
 
